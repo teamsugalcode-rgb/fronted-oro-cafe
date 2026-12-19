@@ -8,7 +8,7 @@ The backend must be running first. See `backend-oro-cafe/README.md`.
 
 | Field | Value |
 |---|---|
-| Email | `admin@jojocoffee.local` |
+| Email | `admin@orocafe.local` |
 | Username | `admin` |
 | Password | `Admin@12345` |
 
