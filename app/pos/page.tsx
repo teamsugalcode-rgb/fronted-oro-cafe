@@ -1,7 +1,7 @@
 'use client';
 
-import { useEffect, useMemo, useState } from 'react';
-import { useRouter } from 'next/navigation';
+import { Suspense, useEffect, useMemo, useState } from 'react';
+import { useRouter, useSearchParams } from 'next/navigation';
 import { useMutation, useQuery, useQueryClient } from '@tanstack/react-query';
 import { ClipboardList, Minus, Plus, Search, Trash2 } from 'lucide-react';
 import toast from 'react-hot-toast';
@@ -32,6 +32,14 @@ const ORDER_TYPES: Array<{ value: OrderType; label: string }> = [
 ];
 
 export default function PosPage() {
+  return (
+    <Suspense fallback={<AuthLoadingShell />}>
+      <PosScreen />
+    </Suspense>
+  );
+}
+
+function PosScreen() {
   const { ready } = useRequireAuth('orders.manage');
   const router = useRouter();
   const qc = useQueryClient();
@@ -39,7 +47,9 @@ export default function PosPage() {
   const [category, setCategory] = useState<string>('all');
   const [search, setSearch] = useState('');
   const [customizing, setCustomizing] = useState<MenuItem | null>(null);
-  const [openOrdersShown, setOpenOrdersShown] = useState(false);
+  // Kept in the URL so the user menu can open this list from any screen (/pos?open=1).
+  const openOrdersShown = useSearchParams().get('open') === '1';
+  const setOpenOrdersShown = (shown: boolean) => router.replace(shown ? '/pos?open=1' : '/pos', { scroll: false });
 
   const { data: categories } = useQuery({ queryKey: ['menu-categories'], queryFn: menuApi.categories, enabled: ready });
   const { data: items, isLoading } = useQuery({

@@ -3,10 +3,11 @@
 import { useEffect, useMemo, useRef, useState } from 'react';
 import Link from 'next/link';
 import { usePathname, useRouter } from 'next/navigation';
-import { ChevronDown, KeyRound, LogOut, Menu, Globe, LayoutList, Monitor, Tablet, X } from 'lucide-react';
+import { ChevronDown, ClipboardList, KeyRound, LogOut, Menu, Globe, LayoutList, Monitor, Tablet, X } from 'lucide-react';
+import { useQuery } from '@tanstack/react-query';
 import toast from 'react-hot-toast';
 import { useAuthStore } from '@/store/auth-store';
-import { apiError, authApi } from '@/lib/resources';
+import { apiError, authApi, ordersApi } from '@/lib/resources';
 import { NAV, NavItem, canSee, homeFor, matchNavItem } from '@/lib/nav';
 import { cn } from '@/lib/utils';
 import { Modal } from '@/components/ui/modal';
@@ -43,6 +44,18 @@ export function AppShell({
 
   const visibleNav = useMemo(() => NAV.filter((item) => canSee(item, permissions)), [permissions]);
   const active = matchNavItem(pathname);
+
+  // Unpaid orders badge on the user name, only for users with access to the Order screen.
+  // Shares its cache with that screen.
+  const canManageOrders = permissions.includes('orders.manage');
+  const { data: openOrders } = useQuery({
+    queryKey: ['orders-open'],
+    queryFn: ordersApi.open,
+    enabled: canManageOrders,
+    refetchInterval: 15_000,
+  });
+  const openCount = canManageOrders ? (openOrders?.length ?? 0) : 0;
+  const openCountLabel = openCount > 99 ? '99+' : openCount;
 
   useEffect(() => {
     setMobileNavOpen(false);
@@ -205,6 +218,14 @@ export function AppShell({
               onClick={() => setUserMenuOpen((o) => !o)}
               className={cn('flex w-full items-center gap-2 rounded-lg px-1 py-1 text-left hover:bg-white/5', collapsed && 'lg:justify-center')}
             >
+              {collapsed && openCount > 0 && (
+                <span
+                  aria-hidden
+                  className="num absolute -right-1 -top-1.5 hidden h-5 min-w-[20px] items-center justify-center rounded-full bg-danger-600 px-1 text-xs font-bold text-white ring-2 ring-roast-950 lg:flex"
+                >
+                  {openCountLabel}
+                </span>
+              )}
               {collapsed && (
                 <span className="hidden h-9 w-9 shrink-0 items-center justify-center rounded-full bg-roast-800 text-sm font-semibold lg:flex" aria-hidden>
                   {(user?.fullName ?? '?')
@@ -221,6 +242,17 @@ export function AppShell({
                   {user?.roles?.map((r) => r.charAt(0) + r.slice(1).toLowerCase()).join(', ') || 'Staff'}
                 </div>
               </div>
+              {openCount > 0 && (
+                <span
+                  className={cn(
+                    'num flex h-6 min-w-[24px] shrink-0 items-center justify-center rounded-full bg-danger-600 px-1.5 text-xs font-bold text-white',
+                    hideLabel,
+                  )}
+                >
+                  {openCountLabel}
+                  <span className="sr-only"> open orders</span>
+                </span>
+              )}
               <ChevronDown
                 size={14}
                 className={cn('shrink-0 text-white/50 transition-transform', userMenuOpen && 'rotate-180', collapsed && 'lg:hidden')}
@@ -234,6 +266,24 @@ export function AppShell({
                   collapsed && 'lg:w-48',
                 )}
               >
+                {canManageOrders && (
+                  <Link
+                    href="/pos?open=1"
+                    role="menuitem"
+                    className="flex w-full items-center gap-2.5 border-b border-line px-3 py-2.5 text-left text-sm hover:bg-brand-50"
+                    onClick={() => {
+                      setUserMenuOpen(false);
+                      setMobileNavOpen(false);
+                    }}
+                  >
+                    <ClipboardList size={15} className="text-muted" aria-hidden /> Open orders
+                    {openCount > 0 && (
+                      <span className="num ml-auto flex h-5 min-w-[20px] items-center justify-center rounded-full bg-danger-600 px-1 text-xs font-bold text-white">
+                        {openCountLabel}
+                      </span>
+                    )}
+                  </Link>
+                )}
                 <button
                   type="button"
                   role="menuitem"
