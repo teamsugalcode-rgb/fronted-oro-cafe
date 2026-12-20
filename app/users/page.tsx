@@ -137,10 +137,10 @@ export default function UsersPage() {
                   </span>
                 </td>
                 <td>
-                  <div className="flex items-center gap-2">
+                  <div className="flex items-center gap-1">
                     <button
                       onClick={() => setEditing(u)}
-                      className="text-black/40 hover:text-ink"
+                      className="flex h-10 w-10 items-center justify-center rounded-lg text-black/40 hover:bg-brand-50 hover:text-ink"
                       title="Edit"
                     >
                       <Pencil size={15} />
@@ -148,7 +148,7 @@ export default function UsersPage() {
                     <button
                       onClick={() => handleRemove(u)}
                       disabled={removeMutation.isPending || currentUser?.id === u.id}
-                      className="text-black/40 hover:text-red-600 disabled:opacity-30 disabled:hover:text-black/40"
+                      className="flex h-10 w-10 items-center justify-center rounded-lg text-black/40 hover:bg-danger-50 hover:text-red-600 disabled:opacity-30 disabled:hover:text-black/40"
                       title="Remove"
                     >
                       <Trash2 size={15} />
@@ -304,7 +304,7 @@ function UserForm({
               type="button"
               key={r.id}
               onClick={() => toggleRole(r.id)}
-              className={`badge border ${
+              className={`badge min-h-[36px] border px-3 ${
                 roleIds.includes(r.id) ? 'bg-brand-500 text-white border-brand-500' : 'border-black/10 text-black/60'
               }`}
             >

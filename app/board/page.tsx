@@ -44,7 +44,7 @@ export default function BoardPage() {
         <p className="font-display text-2xl font-semibold text-white/70 num sm:text-4xl">{formatTime(clock)}</p>
       </header>
 
-      <div className="grid min-h-0 flex-1 grid-cols-1 gap-5 px-5 pb-6 sm:gap-8 sm:px-12 sm:pb-10 lg:grid-cols-[2fr_3fr]">
+      <div className="grid min-h-0 flex-1 grid-cols-1 gap-5 px-5 pb-6 sm:gap-8 sm:px-12 sm:pb-10 lg:grid-cols-[minmax(0,2fr)_minmax(0,3fr)]">
         <Column title="Preparing" orders={data?.preparing ?? []} />
         <Column title="Ready for pickup" orders={data?.ready ?? []} ready fresh={fresh} />
       </div>
@@ -83,7 +83,7 @@ function Column({
                 fresh?.has(o.number) && 'animate-pulse ring-4 ring-white',
               )}
             >
-              <p className={cn('font-display font-bold num', ready ? 'text-4xl sm:text-6xl' : 'text-3xl sm:text-5xl')}>{o.number}</p>
+              <p className={cn('whitespace-nowrap font-display font-bold num', ready ? 'text-xl min-[370px]:text-3xl md:text-4xl lg:text-3xl xl:text-4xl 2xl:text-5xl min-[1800px]:text-6xl' : 'text-xl min-[370px]:text-3xl sm:text-5xl lg:text-2xl xl:text-4xl 2xl:text-5xl')}>{o.number}</p>
               {o.label && <p className="mt-1 truncate text-base text-white/70 sm:text-xl">{o.label}</p>}
             </li>
           ))}

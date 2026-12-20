@@ -67,7 +67,7 @@ export default function CustomerDisplayPage() {
   const paying = msg.kind === 'payment';
 
   return (
-    <main className="grid min-h-screen grid-cols-1 bg-cream lg:grid-cols-[1fr_440px]">
+    <main className="grid min-h-screen grid-cols-1 bg-cream lg:grid-cols-[minmax(0,1fr)_440px]">
       <section className="flex min-h-0 flex-col p-5 sm:p-8 lg:p-12">
         <header className="mb-6 flex flex-wrap items-baseline justify-between gap-x-4 gap-y-1 sm:mb-8">
           <h1 className="font-display text-2xl font-bold sm:text-3xl">{shopName}</h1>

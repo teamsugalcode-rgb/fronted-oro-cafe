@@ -175,7 +175,7 @@ export default function KioskPage() {
           Pay <span className="text-brand-400 num">{formatPrice(placed.total)}</span>
         </h1>
 
-        <ol className="mt-8 grid w-full max-w-4xl gap-6 md:mt-12 md:grid-cols-2 md:gap-10">
+        <ol className="mt-8 grid grid-cols-1 w-full max-w-4xl gap-6 md:mt-12 md:grid-cols-2 md:gap-10">
           <li className="flex flex-col items-center rounded-3xl bg-white/5 p-5 md:p-8">
             <p className="mb-4 text-xl font-semibold md:mb-6 md:text-3xl">1. Scan with GCash or Maya and pay</p>
             {paymentQr ? <PaymentQr url={paymentQr} size={large ? 'lg' : 'md'} /> : null}

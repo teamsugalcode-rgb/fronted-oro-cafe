@@ -33,7 +33,7 @@ export function Modal({
         role="dialog"
         aria-modal="true"
         aria-labelledby={titleId}
-        className={`relative w-full ${width} card p-6 max-h-[90vh] overflow-y-auto shadow-xl`}
+        className={`relative w-full ${width} card p-5 sm:p-6 max-h-full overflow-y-auto sm:max-h-[90vh] shadow-xl`}
       >
         <div className="flex items-center justify-between mb-4">
           <h2 id={titleId} className="font-display text-lg font-bold">{title}</h2>

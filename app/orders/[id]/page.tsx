@@ -60,7 +60,7 @@ export default function OrderDetailPage() {
       {isLoading || !order ? (
         <LoadingPanel />
       ) : (
-        <div className="grid gap-6 lg:grid-cols-[1fr_360px]">
+        <div className="grid grid-cols-1 gap-6 lg:grid-cols-[minmax(0,1fr)_360px]">
           <div className="space-y-6">
             <div className="flex flex-col gap-3 sm:flex-row sm:items-start sm:justify-between">
               <div>
@@ -109,7 +109,7 @@ export default function OrderDetailPage() {
               ))}
             </div>
 
-            <div className="grid gap-4 sm:grid-cols-2">
+            <div className="grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-1 xl:grid-cols-2">
               <div className="card p-5">
                 <h2 className="mb-3 font-display text-lg font-bold">Timeline</h2>
                 <ol className="space-y-1.5 text-sm">

@@ -116,7 +116,7 @@ export default function ReportsPage() {
             <Kpi label="Food cost" value={`${formatNumber(s.totals.foodCostPct, 1)}%`} sub={`${formatCurrency(s.totals.cost)} ingredients & packaging`} />
           </section>
 
-          <div className="grid gap-6 lg:grid-cols-3">
+          <div className="grid grid-cols-1 gap-6 lg:grid-cols-3">
             <section className="card p-5 lg:col-span-2">
               <h2 className="font-semibold">Gross profit by day</h2>
               <p className="mb-4 text-xs text-muted">Sales after discounts, minus ingredient and packaging cost</p>
@@ -145,7 +145,7 @@ export default function ReportsPage() {
             </section>
           </div>
 
-          <div className="grid gap-6 lg:grid-cols-2">
+          <div className="grid grid-cols-1 gap-6 lg:grid-cols-2">
             <section className="card p-5">
               <h2 className="font-semibold">Net sales by day</h2>
               <p className="mb-4 text-xs text-muted">Paid orders only</p>
@@ -176,7 +176,7 @@ export default function ReportsPage() {
             </section>
           </div>
 
-          <div className="grid gap-6 lg:grid-cols-3">
+          <div className="grid grid-cols-1 gap-6 lg:grid-cols-3">
             <section className="card p-5">
               <h2 className="mb-4 font-semibold">Payment methods</h2>
               <BarList
@@ -202,7 +202,7 @@ export default function ReportsPage() {
 
           <section className="card p-5">
             <h2 className="mb-3 font-semibold">Sales summary</h2>
-            <dl className="grid gap-x-8 gap-y-2 text-sm sm:grid-cols-2 lg:grid-cols-3">
+            <dl className="grid grid-cols-1 gap-x-8 gap-y-2 text-sm sm:grid-cols-2 lg:grid-cols-3">
               <Row label="Gross sales" value={s.totals.gross} />
               <Row label="Less discounts" value={s.totals.discounts} />
               {!!s.totals.deliveryFees && <Row label="Delivery fees (in net sales)" value={s.totals.deliveryFees} />}
@@ -212,7 +212,7 @@ export default function ReportsPage() {
           </section>
         </div>
       ) : tab === 'items' && s ? (
-        <div className="grid gap-6 lg:grid-cols-3">
+        <div className="grid grid-cols-1 gap-6 lg:grid-cols-3">
           <TopItemsTable items={s.topItems} />
           <div className="space-y-6">
             <section className="card p-5">
@@ -249,7 +249,7 @@ export default function ReportsPage() {
               <Kpi key={b.type} label={MOVEMENT_LABEL[b.type]} value={formatCurrency(b.value)} sub={`${b.entries} entries`} />
             ))}
           </section>
-          <div className="grid gap-6 lg:grid-cols-2">
+          <div className="grid grid-cols-1 gap-6 lg:grid-cols-2">
             <UsageTable usage={inv.usage} />
             <WasteTable waste={inv.waste} />
           </div>
@@ -407,7 +407,7 @@ function Kpi({ label, value, sub }: { label: string; value: string; sub?: string
   return (
     <div className="card p-4">
       <p className="text-xs font-semibold uppercase tracking-wide text-muted">{label}</p>
-      <p className="mt-1 font-display text-2xl font-bold num">{value}</p>
+      <p className="mt-1 break-words font-display text-base font-bold num min-[370px]:text-xl sm:text-2xl lg:text-xl xl:text-2xl">{value}</p>
       {sub && <p className="mt-0.5 text-xs text-muted">{sub}</p>}
     </div>
   );

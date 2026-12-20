@@ -139,7 +139,7 @@ export default function PaymentPage() {
           <Link href={`/orders/${order.id}`} className="btn-outline mt-4">View order</Link>
         </div>
       ) : (
-        <div className="grid min-h-0 flex-1 lg:h-screen lg:grid-cols-[1fr_520px]">
+        <div className="grid grid-cols-1 min-h-0 flex-1 lg:h-screen lg:grid-cols-[minmax(0,1fr)_400px] xl:grid-cols-[minmax(0,1fr)_520px]">
           {/* ---------- Summary ---------- */}
           <section aria-label="Order summary" className="flex min-h-0 flex-col gap-5 p-5 sm:p-8 lg:overflow-y-auto">
             <div>

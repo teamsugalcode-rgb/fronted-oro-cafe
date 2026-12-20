@@ -56,7 +56,7 @@ export default function InventoryPage() {
         onRefresh={() => Promise.all([refetch(), refetchSummary()])}
         isRefreshing={isFetching}
         action={
-          <div className="flex flex-wrap gap-2">
+          <div className="flex flex-wrap gap-2 [&>*]:grow sm:[&>*]:grow-0">
             <button className="btn-outline" onClick={() => setModal('waste')}><Trash size={16} /> Log waste</button>
             <Link className="btn-outline" href="/inventory/counts"><ClipboardCheck size={16} /> Start count</Link>
             <button className="btn-outline" onClick={() => setModal('new')}><Plus size={16} /> New item</button>
@@ -65,7 +65,7 @@ export default function InventoryPage() {
         }
       />
 
-      <div className="mb-6 grid gap-4 sm:grid-cols-3">
+      <div className="mb-6 grid grid-cols-1 gap-4 sm:grid-cols-3">
         <Kpi label="Stock value" value={formatCurrency(summary?.stockValue ?? 0)} />
         <Kpi label="Below reorder level" value={`${summary?.belowReorder ?? 0} items`} tone={summary?.belowReorder ? 'warn' : undefined} />
         <Kpi label="Waste · last 7 days" value={formatCurrency(summary?.wasteLast7Days ?? 0)} />

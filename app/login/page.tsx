@@ -37,7 +37,7 @@ export default function LoginPage() {
   };
 
   return (
-    <div className="min-h-screen grid lg:grid-cols-2">
+    <div className="min-h-screen grid grid-cols-1 lg:grid-cols-2">
       <div className="hidden lg:flex flex-col justify-between bg-roast-950 p-12 text-white">
         <div>
           <img src="/brand/oro-cafe-logo.jpg" alt="ORO Cafe Kitchen" className="h-40 w-auto rounded-3xl bg-white p-4" />

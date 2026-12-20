@@ -49,7 +49,7 @@ export default function DashboardPage() {
             />
           </section>
 
-          <div className="grid gap-6 lg:grid-cols-3">
+          <div className="grid grid-cols-1 gap-6 lg:grid-cols-3">
             <section className="card p-5 lg:col-span-2">
               <h2 className="font-semibold">Sales by hour</h2>
               <p className="mb-4 text-xs text-muted">Net sales of paid orders, by hour paid</p>
@@ -89,7 +89,7 @@ export default function DashboardPage() {
             </section>
           </div>
 
-          <div className="grid gap-6 lg:grid-cols-3">
+          <div className="grid grid-cols-1 gap-6 lg:grid-cols-3">
             <section className="card p-5">
               <h2 className="mb-4 font-semibold">Top sellers today</h2>
               <BarList
@@ -177,7 +177,7 @@ function Kpi({ label, value, sub }: { label: string; value: string; sub?: string
   return (
     <div className="card p-4">
       <p className="text-xs font-semibold uppercase tracking-wide text-muted">{label}</p>
-      <p className="mt-1 font-display text-2xl font-bold num">{value}</p>
+      <p className="mt-1 break-words font-display text-base font-bold num min-[370px]:text-xl sm:text-2xl lg:text-xl xl:text-2xl">{value}</p>
       {sub && <p className="mt-0.5 text-xs text-muted">{sub}</p>}
     </div>
   );

@@ -149,10 +149,10 @@ export default function RecipeEditorPage() {
             </div>
           </div>
 
-          <div className="grid gap-6 lg:grid-cols-[1fr_340px]">
+          <div className="grid grid-cols-1 gap-6 lg:grid-cols-[minmax(0,1fr)_340px]">
             <div className="space-y-6">
               {/* Details */}
-              <section className="card grid gap-4 p-5 sm:grid-cols-2">
+              <section className="card grid grid-cols-1 gap-4 p-5 sm:grid-cols-2">
                 <div>
                   <label className="label" htmlFor="mi-name">Name</label>
                   <input id="mi-name" className="input" value={form.name} onChange={(e) => setForm({ ...form, name: e.target.value })} required maxLength={80} />
@@ -202,7 +202,7 @@ export default function RecipeEditorPage() {
               {/* Photos */}
               <section className="card p-5">
                 <h2 className="mb-4 font-display text-lg font-bold">Photos</h2>
-                <div className="grid gap-6 sm:grid-cols-2">
+                <div className="grid grid-cols-1 gap-6 sm:grid-cols-2 lg:grid-cols-1 xl:grid-cols-2">
                   <ImageUpload item={item} kind="menu" label="Menu photo" hint="Shown on the POS, kiosk and QR menu. Saved as an 800px WebP." onChange={onImageChange} />
                   <ImageUpload item={item} kind="recipe" label="Recipe photo" hint="Staff reference for how it is made. Saved as an 800px WebP." onChange={onImageChange} />
                 </div>

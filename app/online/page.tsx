@@ -65,7 +65,7 @@ export default function OnlineOrderPage() {
         <div className="mx-auto flex w-full max-w-3xl flex-1 flex-col p-5 sm:px-6 sm:py-16">
           <h1 className="font-display text-3xl font-bold sm:text-center sm:text-4xl">Order online</h1>
           <p className="mt-2 text-muted sm:text-center">Order and pay with GCash or Maya. We start making it once we’ve checked your payment.</p>
-          <div className={cn('mt-6 grid gap-3 sm:mt-10 sm:gap-5', deliveryOn && 'sm:grid-cols-2')}>
+          <div className={cn('mt-6 grid grid-cols-1 gap-3 sm:mt-10 sm:gap-5', deliveryOn && 'sm:grid-cols-2')}>
             <button type="button" onClick={() => setType('PICKUP')} className="card flex items-center gap-4 p-5 text-left transition hover:ring-2 hover:ring-brand-400 active:scale-[0.99] sm:flex-col sm:items-center sm:p-8 sm:text-center">
               <PackageCheck className="h-10 w-10 shrink-0 text-brand-600 sm:h-14 sm:w-14" aria-hidden />
               <span>

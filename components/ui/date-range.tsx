@@ -20,11 +20,11 @@ export function DateRange({ from, to, onChange }: { from: string; to: string; on
           </button>
         );
       })}
-      <label className="text-xs font-semibold text-muted">
+      <label className="min-w-[130px] flex-1 text-xs font-semibold text-muted sm:flex-none">
         From
         <input type="date" className="input mt-1" value={from} max={to} onChange={(e) => e.target.value && onChange(e.target.value, to)} />
       </label>
-      <label className="text-xs font-semibold text-muted">
+      <label className="min-w-[130px] flex-1 text-xs font-semibold text-muted sm:flex-none">
         To
         <input type="date" className="input mt-1" value={to} min={from} onChange={(e) => e.target.value && onChange(from, e.target.value)} />
       </label>

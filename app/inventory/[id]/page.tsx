@@ -76,7 +76,7 @@ export default function StockItemPage() {
             </div>
           </div>
 
-          <div className="mb-6 grid gap-4 sm:grid-cols-4">
+          <div className="mb-6 grid grid-cols-1 gap-4 sm:grid-cols-4">
             <Tile label="On hand" value={`${formatNumber(item.onHand, 3)} ${item.unit}`} />
             <Tile label="Reorder at" value={Number(item.reorderLevel) ? `${formatNumber(item.reorderLevel)} ${item.unit}` : '—'} />
             <Tile label={`Avg. cost / ${item.unit}`} value={formatCurrency(item.avgCost)} />

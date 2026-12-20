@@ -56,7 +56,7 @@ export default function MenuPage() {
         onRefresh={() => refetch()}
         isRefreshing={isFetching}
         action={
-          <div className="flex flex-wrap gap-2">
+          <div className="flex flex-wrap gap-2 [&>*]:grow sm:[&>*]:grow-0">
             <button className="btn-outline" onClick={() => setCatsOpen(true)}><FolderCog size={16} /> Categories</button>
             <Link className="btn-outline" href="/menu/options">Menu options</Link>
             <button className="btn-accent" onClick={() => setNewOpen(true)}><Plus size={16} /> New item</button>

@@ -64,6 +64,13 @@ html {
   @apply w-full rounded-lg border border-line bg-white px-3 py-2.5 text-sm outline-none focus:ring-2 focus:ring-brand-400 focus:border-transparent;
 }
 
+/* iPhones and iPads zoom the page in when a field's text is under 16px. */
+@media (pointer: coarse) {
+  .input {
+    font-size: 16px;
+  }
+}
+
 .label {
   @apply text-xs font-semibold text-muted mb-1 block;
 }
@@ -74,6 +81,12 @@ html {
 
 .table-shell th {
   @apply text-left text-xs font-semibold text-muted px-4 py-3 border-b border-line bg-cream;
+}
+
+/* Keeps sr-only labels inside the table's scroll area; otherwise they widen the whole page on phones. */
+.table-shell th,
+.table-shell td {
+  @apply relative;
 }
 
 .table-shell td {
@@ -112,7 +125,8 @@ html {
 /* Printed receipts / QR sheets: when the page has a print area, only it shows.
    Pages without one (reports) print as-is. */
 @media print {
-  body:has(.print-area) * {
+  /* :where keeps this weaker than the .print-area rule below; otherwise everything prints blank. */
+  body:where(:has(.print-area)) * {
     visibility: hidden;
   }
   .print-area,

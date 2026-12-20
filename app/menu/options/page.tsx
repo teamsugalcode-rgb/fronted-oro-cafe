@@ -181,8 +181,8 @@ function GroupCard({ group, onChanged, onEditRules }: { group: ModifierGroup; on
           addOption.mutate();
         }}
       >
-        <input className="input min-w-0 flex-1 sm:max-w-xs sm:flex-none" aria-label="New option name" placeholder="New option" value={name} onChange={(e) => setName(e.target.value)} required maxLength={40} />
-        <input className="input w-32" aria-label="New option price change" placeholder="+₱0" type="number" step="any" value={price} onChange={(e) => setPrice(e.target.value)} />
+        <input className="input min-w-[160px] flex-1 sm:max-w-xs sm:flex-none" aria-label="New option name" placeholder="New option" value={name} onChange={(e) => setName(e.target.value)} required maxLength={40} />
+        <input className="input w-28 sm:w-32" aria-label="New option price change" placeholder="+₱0" type="number" step="any" value={price} onChange={(e) => setPrice(e.target.value)} />
         <button type="submit" className="btn-outline" disabled={addOption.isPending}><Plus size={15} /> Add option</button>
       </form>
     </section>
@@ -278,14 +278,14 @@ function RulesModal({ modifier, onClose, onSaved }: { modifier: Modifier; onClos
             </select>
             {r.type === 'SWAP' && (
               <>
-                <select className="input w-auto min-w-[160px]" aria-label="Replace this item" value={r.swapFromItemId} onChange={(e) => update(idx, { swapFromItemId: e.target.value })}>
+                <select className="input w-auto min-w-[160px] max-w-full" aria-label="Replace this item" value={r.swapFromItemId} onChange={(e) => update(idx, { swapFromItemId: e.target.value })}>
                   <option value="" disabled>Replace…</option>
                   {stock?.map((s) => <option key={s.id} value={s.id}>{s.name}</option>)}
                 </select>
                 <span className="text-sm text-muted">with</span>
               </>
             )}
-            <select className="input w-auto min-w-[160px]" aria-label="Stock item" value={r.stockItemId} onChange={(e) => update(idx, { stockItemId: e.target.value })}>
+            <select className="input w-auto min-w-[160px] max-w-full" aria-label="Stock item" value={r.stockItemId} onChange={(e) => update(idx, { stockItemId: e.target.value })}>
               <option value="" disabled>Stock item…</option>
               {stock?.map((s) => <option key={s.id} value={s.id}>{s.name}</option>)}
             </select>

@@ -70,7 +70,7 @@ export default function BaristaPage() {
         {isLoading || !data ? (
           <LoadingPanel />
         ) : (
-          <div className="grid min-h-0 flex-1 gap-4 md:grid-cols-3">
+          <div className="grid grid-cols-1 min-h-0 flex-1 gap-4 md:grid-cols-3">
             {COLUMNS.map((col) => {
               const orders = data[col.key];
               return (

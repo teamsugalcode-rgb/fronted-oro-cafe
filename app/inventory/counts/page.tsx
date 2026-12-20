@@ -43,7 +43,7 @@ export default function StockCountsPage() {
           <Link href={`/inventory/counts/${draft.id}`} className="btn-accent">Continue count</Link>
         </div>
       ) : (
-        <div className="mb-6 grid gap-4 sm:grid-cols-2">
+        <div className="mb-6 grid grid-cols-1 gap-4 sm:grid-cols-2">
           <StartCard
             title="Daily count"
             body="Closing count of fast-moving items: beans, milk, cups, pastries. Takes a few minutes."

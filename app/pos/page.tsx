@@ -163,10 +163,10 @@ function PosScreen() {
                 onChange={(e) => setSearch(e.target.value)}
                 placeholder="Search menu"
                 aria-label="Search menu"
-                className="w-full bg-transparent text-[15px] outline-none"
+                className="w-full bg-transparent text-base outline-none"
               />
             </label>
-            <div role="group" aria-label="Order type" className="flex rounded-xl border border-line bg-white p-1">
+            <div role="group" aria-label="Order type" className="flex w-full rounded-xl border border-line bg-white p-1 sm:w-auto">
               {ORDER_TYPES.map((t) => (
                 <button
                   key={t.value}
@@ -174,7 +174,7 @@ function PosScreen() {
                   aria-pressed={cart.type === t.value}
                   onClick={() => cart.setType(t.value)}
                   className={cn(
-                    'min-h-[40px] rounded-lg px-4 text-sm font-semibold',
+                    'min-h-[40px] flex-1 whitespace-nowrap rounded-lg px-2 text-sm font-semibold sm:flex-none sm:px-4',
                     cart.type === t.value ? 'bg-brand-500 text-white' : 'text-ink hover:bg-brand-50',
                   )}
                 >
@@ -219,12 +219,27 @@ function PosScreen() {
               </div>
             )}
           </div>
+
+          {/* Phone / tablet: the order sits below the menu, so keep the total and a shortcut in reach. */}
+          {itemCount > 0 && (
+            <div className="sticky bottom-0 -mx-4 -mb-4 border-t border-line bg-cream/95 px-4 py-3 backdrop-blur sm:-mx-6 sm:-mb-6 sm:px-6 lg:hidden">
+              <button
+                type="button"
+                className="btn-accent min-h-[52px] w-full justify-between text-base"
+                onClick={() => document.getElementById('current-order')?.scrollIntoView({ behavior: 'smooth' })}
+              >
+                <span>View order · {itemCount} {itemCount === 1 ? 'item' : 'items'}</span>
+                <span className="num">{formatCurrency(subtotal)}</span>
+              </button>
+            </div>
+          )}
         </section>
 
         {/* ---------- Current order ---------- */}
         <aside
+          id="current-order"
           aria-label="Current order"
-          className="flex w-full shrink-0 flex-col border-t border-line bg-white lg:w-[380px] lg:border-l lg:border-t-0"
+          className="flex w-full shrink-0 scroll-mt-16 flex-col border-t border-line bg-white lg:w-[380px] lg:border-l lg:border-t-0"
         >
           <div className="flex items-start justify-between gap-3 border-b border-line px-5 py-4">
             <div className="min-w-0">
@@ -374,8 +389,8 @@ function MenuButton({ item, onClick }: { item: MenuItem; onClick: () => void }) 
         // eslint-disable-next-line @next/next/no-img-element
         <img src={item.imageUrl} alt="" loading="lazy" className="mb-1 h-20 w-full rounded-lg object-cover" />
       )}
-      <span className="flex w-full items-start justify-between gap-2">
-        <span className="font-semibold leading-snug">{item.name}</span>
+      <span className="flex w-full flex-wrap items-start justify-between gap-x-2 gap-y-1">
+        <span className="min-w-0 break-words font-semibold leading-snug">{item.name}</span>
         {item.stock.soldOut ? (
           <span className="badge-danger shrink-0">Sold out</span>
         ) : item.stock.low ? (
@@ -390,9 +405,9 @@ function MenuButton({ item, onClick }: { item: MenuItem; onClick: () => void }) 
 
 function CartRow({ line, onQty }: { line: CartLine; onQty: (q: number) => void }) {
   return (
-    <li className="flex items-center gap-3 border-b border-[#F5EDE6] py-3 last:border-0">
-      <div className="min-w-0 flex-1">
-        <div className="truncate font-semibold">{line.name}</div>
+    <li className="flex flex-wrap items-center gap-x-3 gap-y-2 border-b border-[#F5EDE6] py-3 last:border-0">
+      <div className="min-w-0 basis-full sm:flex-1 sm:basis-0">
+        <div className="font-semibold sm:truncate">{line.name}</div>
         {(line.modifierNames.length > 0 || !line.needsBar) && (
           <div className="truncate text-xs text-muted">
             {[...line.modifierNames, ...(line.needsBar ? [] : ['Grab & go · skips bar'])].join(' · ')}
@@ -420,7 +435,7 @@ function CartRow({ line, onQty }: { line: CartLine; onQty: (q: number) => void }
           <Plus size={15} />
         </button>
       </div>
-      <span className="num w-20 text-right font-semibold">{formatPrice(line.unitPrice * line.quantity)}</span>
+      <span className="num ml-auto min-w-[5rem] text-right font-semibold">{formatPrice(line.unitPrice * line.quantity)}</span>
     </li>
   );
 }
@@ -529,22 +544,22 @@ function OpenOrdersModal({
             const held = o.barStatus === 'NOT_SENT';
             return (
               <li key={o.id} className="flex flex-wrap items-center gap-3 py-3">
-                <div className="min-w-0 flex-1">
-                  <div className="flex items-center gap-2">
-                    <span className="font-display font-bold">{o.number}</span>
+                <div className="min-w-0 basis-full sm:flex-1 sm:basis-0">
+                  <div className="flex flex-wrap items-center gap-x-2 gap-y-1">
+                    <span className="whitespace-nowrap font-display font-bold">{o.number}</span>
                     <span className="badge-muted">{ORDER_SOURCE_LABEL[o.source]}</span>
                     <span className={held ? 'badge-warn' : 'badge-ok'}>
                       {held ? (o.source === 'KIOSK' || o.source === 'ONLINE' ? 'Waiting to pay' : 'Held') : `At bar · ${BAR_STATUS_LABEL[o.barStatus]}`}
                     </span>
                     {o.paymentProofUrl && <span className="badge-ok">Screenshot sent</span>}
                   </div>
-                  <div className="mt-0.5 truncate text-sm text-muted">
+                  <div className="mt-0.5 text-sm text-muted sm:truncate">
                     {orderSubtitle(o)} · {o.items.reduce((s, i) => s + i.quantity, 0)} items · {formatTime(o.createdAt)}
                     {o.customerPhone && <> · <a href={`tel:${o.customerPhone}`} className="text-brand-600">{o.customerPhone}</a></>}
                   </div>
                 </div>
                 <span className="num font-semibold">{formatCurrency(o.total)}</span>
-                <div className="flex gap-2">
+                <div className="ml-auto flex gap-2 sm:ml-0">
                   {held && (
                     <button type="button" className="btn-outline btn-sm" onClick={() => onLoad(o)}>
                       Edit

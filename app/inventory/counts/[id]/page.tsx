@@ -97,7 +97,7 @@ export default function CountSheetPage() {
       {isLoading || !count ? (
         <LoadingPanel />
       ) : (
-        <div className="grid gap-6 lg:grid-cols-[1fr_320px]">
+        <div className="grid grid-cols-1 gap-6 lg:grid-cols-[minmax(0,1fr)_320px]">
           <div>
             <div className="mb-4 flex flex-wrap items-center gap-3">
               <h1 className="font-display text-2xl font-bold sm:text-3xl">Stock count</h1>
@@ -107,21 +107,33 @@ export default function CountSheetPage() {
               {formatDay(count.createdAt)} · {count.type === 'DAILY' ? 'Daily' : 'Full'} count · expected qty from the stock ledger when the count started
             </p>
             <div className="card overflow-x-auto">
-              <table className="table-shell">
+              {/* Phones: item and Counted only, with the other figures under the name, so no sideways scrolling to type. */}
+              <table className="table-shell min-w-0 sm:min-w-[640px]">
                 <thead>
                   <tr>
                     <th>Item</th>
-                    <th className="text-right">Expected</th>
+                    <th className="hidden text-right sm:table-cell">Expected</th>
                     <th className="w-40 min-w-[150px]">Counted</th>
-                    <th className="text-right">Variance</th>
-                    <th className="text-right">Value</th>
+                    <th className="hidden text-right sm:table-cell">Variance</th>
+                    <th className="hidden text-right sm:table-cell">Value</th>
                   </tr>
                 </thead>
                 <tbody>
                   {pager.pageItems.map((l) => (
                     <tr key={l.id}>
-                      <td className="font-semibold">{l.stockItem.name}</td>
-                      <td className="num text-right text-muted">{formatNumber(l.expected, 3)} {l.stockItem.unit}</td>
+                      <td className="font-semibold">
+                        {l.stockItem.name}
+                        <span className="num mt-0.5 block text-xs font-normal text-muted sm:hidden">
+                          Expected {formatNumber(l.expected, 3)} {l.stockItem.unit}
+                          {!!l.variance && (
+                            <span className={cn('block font-semibold', l.variance < 0 ? 'text-danger-600' : 'text-ok-600')}>
+                              {l.variance > 0 ? '+' : '−'}{formatNumber(Math.abs(l.variance), 3)} {l.stockItem.unit}
+                              {l.value !== null && ` (${formatCurrency(l.value)})`}
+                            </span>
+                          )}
+                        </span>
+                      </td>
+                      <td className="num hidden text-right text-muted sm:table-cell">{formatNumber(l.expected, 3)} {l.stockItem.unit}</td>
                       <td>
                         {editable ? (
                           <div className="flex items-center gap-1.5">
@@ -144,10 +156,10 @@ export default function CountSheetPage() {
                           <span className="num">{l.c === null ? '—' : `${formatNumber(l.c, 3)} ${l.stockItem.unit}`}</span>
                         )}
                       </td>
-                      <td className={cn('num text-right font-semibold', (l.variance ?? 0) < 0 && 'text-danger-600', (l.variance ?? 0) > 0 && 'text-ok-600')}>
+                      <td className={cn('num hidden text-right font-semibold sm:table-cell', (l.variance ?? 0) < 0 && 'text-danger-600', (l.variance ?? 0) > 0 && 'text-ok-600')}>
                         {l.variance === null ? '—' : `${l.variance > 0 ? '+' : l.variance < 0 ? '−' : ''}${formatNumber(Math.abs(l.variance), 3)} ${l.variance ? l.stockItem.unit : ''}`}
                       </td>
-                      <td className={cn('num text-right', (l.value ?? 0) < 0 && 'text-danger-600')}>
+                      <td className={cn('num hidden text-right sm:table-cell', (l.value ?? 0) < 0 && 'text-danger-600')}>
                         {l.value === null ? '—' : formatCurrency(l.value)}
                       </td>
                     </tr>
