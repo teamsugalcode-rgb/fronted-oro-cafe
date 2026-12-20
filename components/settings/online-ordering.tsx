@@ -2,9 +2,9 @@
 
 import { useEffect, useState } from 'react';
 import { useMutation, useQueryClient } from '@tanstack/react-query';
-import { QRCodeSVG } from 'qrcode.react';
 import { Copy, ExternalLink } from 'lucide-react';
 import toast from 'react-hot-toast';
+import { QrCode } from '@/components/ui/qr-code';
 import { apiError, settingsApi } from '@/lib/resources';
 
 const KEYS = ['delivery_fee', 'delivery_min_order', 'delivery_area'] as const;
@@ -80,9 +80,14 @@ export function OnlineOrderingSettings({ values }: { values: Record<string, stri
       )}
 
       {online && hasPaymentQr && origin && (
-        <div className="flex items-center gap-4 rounded-lg border border-line p-3">
-          <QRCodeSVG value={link} size={88} marginSize={1} />
-          <div className="min-w-0 text-sm">
+        <div className="flex flex-col items-center gap-4 rounded-lg border border-line p-3 sm:flex-row">
+          <QrCode
+            value={link}
+            title="Order online"
+            caption={['Scan to order', values.shop_name].filter(Boolean).join(' · ')}
+            filename="online-ordering-qr.png"
+          />
+          <div className="min-w-0 max-w-full text-sm">
             <p className="font-medium">Share this link on Facebook, Instagram or your door sign</p>
             <p className="truncate font-mono text-xs text-muted">{link}</p>
             <div className="mt-2 flex gap-2">

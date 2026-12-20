@@ -2,13 +2,14 @@
 
 import { useEffect, useMemo, useRef, useState } from 'react';
 import { useMutation, useQuery, useQueryClient } from '@tanstack/react-query';
-import { ExternalLink, Loader2, QrCode, Trash2 } from 'lucide-react';
+import { Download, ExternalLink, Loader2, Maximize2, QrCode, Trash2 } from 'lucide-react';
 import toast from 'react-hot-toast';
 import { AppShell } from '@/components/layout/app-shell';
 import { AuthLoadingShell, LoadingPanel } from '@/components/ui/loading-panel';
 import { PageHeader } from '@/components/ui/page-header';
 import { KioskDevices, TableQrCodes } from '@/components/settings/customer-access';
 import { OnlineOrderingSettings } from '@/components/settings/online-ordering';
+import { downloadQr, PaymentQrLightbox } from '@/components/ordering/scan-to-pay';
 import { useRequireAuth } from '@/hooks/use-require-auth';
 import { apiError, settingsApi } from '@/lib/resources';
 
@@ -65,7 +66,7 @@ export default function SettingsPage() {
       {isLoading ? (
         <LoadingPanel />
       ) : (
-        <div className="grid gap-6 xl:grid-cols-2">
+        <div className="grid grid-cols-1 gap-6 xl:grid-cols-2">
           <form
             className="card space-y-4 p-5 print:hidden"
             onSubmit={(e) => {
@@ -176,6 +177,8 @@ const MB = 1024 * 1024;
 /** The shop's GCash / Maya QR. When set, kiosk customers can choose "Scan to pay". */
 function PaymentQrSetting({ url, onChange }: { url: string; onChange: (url: string) => void }) {
   const input = useRef<HTMLInputElement>(null);
+  const [viewing, setViewing] = useState(false);
+  const [saving, setSaving] = useState(false);
 
   const upload = useMutation({
     mutationFn: (file: File) => settingsApi.uploadPaymentQr(file),
@@ -207,9 +210,9 @@ function PaymentQrSetting({ url, onChange }: { url: string; onChange: (url: stri
     <div className="flex items-start gap-4 border-t border-line pt-4">
       <button
         type="button"
-        onClick={() => input.current?.click()}
+        onClick={() => (url ? setViewing(true) : input.current?.click())}
         disabled={busy}
-        aria-label={url ? 'Replace payment QR' : 'Add payment QR'}
+        aria-label={url ? 'View payment QR full size' : 'Add payment QR'}
         className="relative flex h-24 w-24 shrink-0 items-center justify-center overflow-hidden rounded-xl border border-dashed border-line bg-cream text-muted hover:border-brand-500 hover:text-brand-600"
       >
         {url ? (
@@ -235,13 +238,31 @@ function PaymentQrSetting({ url, onChange }: { url: string; onChange: (url: stri
             {upload.isPending ? 'Uploading…' : url ? 'Replace QR' : 'Upload QR'}
           </button>
           {url && (
-            <button type="button" className="btn-outline btn-sm text-danger-600" disabled={busy} onClick={() => remove.mutate()}>
-              <Trash2 size={14} aria-hidden /> Remove
-            </button>
+            <>
+              <button type="button" className="btn-outline btn-sm" onClick={() => setViewing(true)}>
+                <Maximize2 size={14} aria-hidden /> View full size
+              </button>
+              <button
+                type="button"
+                className="btn-outline btn-sm"
+                disabled={saving}
+                onClick={async () => {
+                  setSaving(true);
+                  await downloadQr(url);
+                  setSaving(false);
+                }}
+              >
+                {saving ? <Loader2 size={14} className="animate-spin" aria-hidden /> : <Download size={14} aria-hidden />} Download
+              </button>
+              <button type="button" className="btn-outline btn-sm text-danger-600" disabled={busy} onClick={() => remove.mutate()}>
+                <Trash2 size={14} aria-hidden /> Remove
+              </button>
+            </>
           )}
         </div>
       </div>
       <input ref={input} type="file" accept="image/jpeg,image/png,image/webp,image/gif,image/avif" className="hidden" onChange={(e) => pick(e.target.files?.[0])} />
+      {viewing && url && <PaymentQrLightbox url={url} onClose={() => setViewing(false)} />}
     </div>
   );
 }

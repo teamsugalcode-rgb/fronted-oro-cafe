@@ -12,7 +12,7 @@ const MB = 1024 * 1024;
 const MAX_UPLOAD_MB = 50; // the server refuses anything bigger
 
 /** Saves the QR image to the device; falls back to opening it in a new tab if it can't be fetched. */
-async function downloadQr(url: string) {
+export async function downloadQr(url: string) {
   const ext = url.split('?')[0].match(/\.(png|jpe?g|webp|gif|avif|svg)$/i)?.[1] ?? 'png';
   const filename = `payment-qr.${ext}`;
   try {
@@ -36,13 +36,6 @@ export function PaymentQr({ url, size }: { url: string; size: 'md' | 'lg' }) {
   const lg = size === 'lg';
   const [open, setOpen] = useState(false);
   const [saving, setSaving] = useState(false);
-
-  useEffect(() => {
-    if (!open) return;
-    const onKey = (e: KeyboardEvent) => e.key === 'Escape' && setOpen(false);
-    window.addEventListener('keydown', onKey);
-    return () => window.removeEventListener('keydown', onKey);
-  }, [open]);
 
   const btn = cn('btn-outline flex-1', lg ? 'min-h-[64px] rounded-2xl text-xl' : 'btn-sm');
   const icon = lg ? 'h-6 w-6' : 'h-4 w-4';
@@ -76,30 +69,37 @@ export function PaymentQr({ url, size }: { url: string; size: 'md' | 'lg' }) {
         </button>
       </div>
 
-      {open && (
-        <div
-          role="dialog"
-          aria-modal="true"
-          aria-label="Payment QR code"
-          className="fixed inset-0 z-50 flex flex-col items-center justify-center gap-4 bg-black/85 p-4"
-          onClick={() => setOpen(false)}
-        >
-          {/* eslint-disable-next-line @next/next/no-img-element */}
-          <img
-            src={url}
-            alt="Shop payment QR code, full size"
-            className="max-h-[85vh] max-w-full rounded-2xl bg-white object-contain p-3"
-            onClick={(e) => e.stopPropagation()}
-          />
-          <button
-            type="button"
-            onClick={() => setOpen(false)}
-            className={cn('btn-outline', lg && 'min-h-[64px] rounded-2xl px-10 text-xl')}
-          >
-            <X className={icon} aria-hidden /> Close
-          </button>
-        </div>
-      )}
+      {open && <PaymentQrLightbox url={url} large={lg} onClose={() => setOpen(false)} />}
+    </div>
+  );
+}
+
+/** The payment QR full screen. Closes on Escape, a tap outside the image or the Close button. */
+export function PaymentQrLightbox({ url, large, onClose }: { url: string; large?: boolean; onClose: () => void }) {
+  useEffect(() => {
+    const onKey = (e: KeyboardEvent) => e.key === 'Escape' && onClose();
+    window.addEventListener('keydown', onKey);
+    return () => window.removeEventListener('keydown', onKey);
+  }, [onClose]);
+
+  return (
+    <div
+      role="dialog"
+      aria-modal="true"
+      aria-label="Payment QR code"
+      className="fixed inset-0 z-50 flex flex-col items-center justify-center gap-4 bg-black/85 p-4"
+      onClick={onClose}
+    >
+      {/* eslint-disable-next-line @next/next/no-img-element */}
+      <img
+        src={url}
+        alt="Shop payment QR code, full size"
+        className="max-h-[85vh] max-w-full rounded-2xl bg-white object-contain p-3"
+        onClick={(e) => e.stopPropagation()}
+      />
+      <button type="button" onClick={onClose} className={cn('btn-outline', large && 'min-h-[64px] rounded-2xl px-10 text-xl')}>
+        <X className={large ? 'h-6 w-6' : 'h-4 w-4'} aria-hidden /> Close
+      </button>
     </div>
   );
 }

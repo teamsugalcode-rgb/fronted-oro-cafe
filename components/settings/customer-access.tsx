@@ -6,6 +6,7 @@ import { QRCodeSVG } from 'qrcode.react';
 import { Copy, ExternalLink, Printer, RefreshCw, Tablet, Trash2 } from 'lucide-react';
 import toast from 'react-hot-toast';
 import { Modal } from '@/components/ui/modal';
+import { QrCode } from '@/components/ui/qr-code';
 import { clearKioskKey, getKioskKey, PAIR_HASH, setKioskKey } from '@/lib/kiosk-key';
 import { apiError, kioskDevicesApi, tablesApi } from '@/lib/resources';
 import type { DiningTable } from '@/types';
@@ -84,10 +85,15 @@ export function TableQrCodes({ shopName }: { shopName?: string }) {
         <p className="text-sm text-muted print:hidden">No tables yet. Set the number of tables above.</p>
       ) : (
         origin && (
-          <div className="grid grid-cols-2 gap-4 sm:grid-cols-3 print:grid-cols-3">
+          <div className="grid grid-cols-2 gap-2 sm:grid-cols-3 sm:gap-4 print:grid-cols-3 print:gap-4">
             {tables.map((t) => (
               <div key={t.id} className="flex flex-col items-center rounded-lg border border-line p-3 text-center break-inside-avoid">
-                <QRCodeSVG value={`${origin}/order/${t.token}`} size={120} marginSize={1} />
+                <QrCode
+                  value={`${origin}/order/${t.token}`}
+                  title={`Table ${t.label}`}
+                  caption={['Scan to order', shopName].filter(Boolean).join(' · ')}
+                  filename={`table-${t.label.replace(/[^\w-]+/g, '-')}-qr.png`}
+                />
                 <p className="mt-2 font-display text-lg font-bold">Table {t.label}</p>
                 <p className="text-xs text-muted">Scan to order · {shopName}</p>
                 <button
