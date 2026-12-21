@@ -50,41 +50,49 @@ export default function MenuPage() {
 
   return (
     <AppShell>
-      <PageHeader
-        title="Menu & recipes"
-        description="Prices, availability and what each item uses from stock."
-        onRefresh={() => refetch()}
-        isRefreshing={isFetching}
-        action={
-          <div className="flex flex-wrap gap-2 [&>*]:grow sm:[&>*]:grow-0">
-            <button className="btn-outline" onClick={() => setCatsOpen(true)}><FolderCog size={16} /> Categories</button>
-            <Link className="btn-outline" href="/menu/options">Menu options</Link>
-            <button className="btn-accent" onClick={() => setNewOpen(true)}><Plus size={16} /> New item</button>
+      {/* Desktop: the header stays put and only the item list scrolls (4rem = the shell's vertical padding). */}
+      <div className="lg:flex lg:h-[calc(100vh-4rem)] lg:min-h-[420px] lg:flex-col">
+        <PageHeader
+          title="Menu & recipes"
+          description="Prices, availability and what each item uses from stock."
+          onRefresh={() => refetch()}
+          isRefreshing={isFetching}
+          action={
+            <div className="flex flex-wrap gap-2 [&>*]:grow sm:[&>*]:grow-0">
+              <button className="btn-outline" onClick={() => setCatsOpen(true)}><FolderCog size={16} /> Categories</button>
+              <Link className="btn-outline" href="/menu/options">Menu options</Link>
+              <button className="btn-accent" onClick={() => setNewOpen(true)}><Plus size={16} /> New item</button>
+            </div>
+          }
+        />
+
+        <label className="mb-4 flex min-h-[44px] items-center gap-2 text-sm">
+          <input type="checkbox" className="h-5 w-5" checked={showArchived} onChange={(e) => setShowArchived(e.target.checked)} />
+          Show archived items
+        </label>
+
+        {isLoading ? (
+          <LoadingPanel />
+        ) : (
+          <div
+            role="region"
+            aria-label="Menu items"
+            tabIndex={0}
+            className="space-y-8 lg:min-h-0 lg:flex-1 lg:overflow-y-auto lg:pr-2"
+          >
+            {grouped.map(({ category, items }) => (
+              <section key={category.id}>
+                <h2 className="mb-3 font-display text-lg font-bold">{category.name}</h2>
+                {items.length === 0 ? (
+                  <p className="text-sm text-muted">No items.</p>
+                ) : (
+                  <MenuItemsTable items={items} togglePending={toggle.isPending} onToggle={(i) => toggle.mutate(i)} />
+                )}
+              </section>
+            ))}
           </div>
-        }
-      />
-
-      <label className="mb-4 flex min-h-[44px] items-center gap-2 text-sm">
-        <input type="checkbox" className="h-5 w-5" checked={showArchived} onChange={(e) => setShowArchived(e.target.checked)} />
-        Show archived items
-      </label>
-
-      {isLoading ? (
-        <LoadingPanel />
-      ) : (
-        <div className="space-y-8">
-          {grouped.map(({ category, items }) => (
-            <section key={category.id}>
-              <h2 className="mb-3 font-display text-lg font-bold">{category.name}</h2>
-              {items.length === 0 ? (
-                <p className="text-sm text-muted">No items.</p>
-              ) : (
-                <MenuItemsTable items={items} togglePending={toggle.isPending} onToggle={(i) => toggle.mutate(i)} />
-              )}
-            </section>
-          ))}
-        </div>
-      )}
+        )}
+      </div>
 
       {newOpen && (
         <NewItemModal

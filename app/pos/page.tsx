@@ -151,7 +151,7 @@ function PosScreen() {
 
   return (
     <AppShell fullBleed>
-      <div className="flex min-h-0 flex-1 flex-col lg:h-screen lg:flex-row">
+      <div className="flex min-h-0 flex-1 flex-col lg:h-screen lg:flex-none lg:flex-row">
         {/* ---------- Menu ---------- */}
         <section aria-label="Menu" className="flex min-w-0 flex-1 flex-col gap-4 p-4 sm:p-6 lg:overflow-hidden">
           <div className="flex flex-wrap items-center gap-3">
@@ -239,7 +239,7 @@ function PosScreen() {
         <aside
           id="current-order"
           aria-label="Current order"
-          className="flex w-full shrink-0 scroll-mt-16 flex-col border-t border-line bg-white lg:w-[380px] lg:border-l lg:border-t-0"
+          className="flex w-full shrink-0 scroll-mt-16 flex-col border-t border-line bg-white lg:w-[380px] lg:overflow-y-auto lg:border-l lg:border-t-0"
         >
           <div className="flex items-start justify-between gap-3 border-b border-line px-5 py-4">
             <div className="min-w-0">
@@ -286,7 +286,7 @@ function PosScreen() {
             )}
           </div>
 
-          <div className="min-h-[160px] flex-1 overflow-y-auto px-5">
+          <div className="min-h-[160px] flex-1 overflow-y-auto px-5 lg:min-h-[96px]">
             {cart.lines.length === 0 ? (
               <p className="py-10 text-center text-sm text-muted">Tap a menu item to start an order.</p>
             ) : (
